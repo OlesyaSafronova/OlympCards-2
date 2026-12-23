@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Олимпиады — карточки, варианты 1 и 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Wix+Madefor+Display:wght@700&family=Wix+Madefor+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface-brand-soft-subtle: #f4f7fc;
+    --surface-neutral-soft-subtle: #ffffff;
+    --surface-neutral-soft-strong: #dde3ef;
+    --text-neutral-primary: #1f2532;
+    --text-neutral-secondary: #727988;
+    --text-brand: #47629f;
+    --button-secondary-bg: #f4f7fc;
+    --limegreen: #9dca3c;
+    --yellow-100: #f3c55c;
+    --violet-60: #061e90;
+    --accent-10: #edf0fe;
+    --accent-20: #c8d1fd;
+    --accent-100: #5a75f8;
+    --shadow-hover: 0 8px 24px -4px #5c79b724, 0 1px 3px 0 #5c79b714;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--surface-brand-soft-subtle); color: var(--text-neutral-primary); }
+  body { font-family: "Wix Madefor Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { display: block; }
+
+  /* ---------- Десктоп: каркас ---------- */
+  .desk { display: flex; min-height: 100vh; }
+  .sidebar {
+    position: sticky; top: 0; height: 100vh; flex: 0 0 250px; overflow-y: auto;
+    background: var(--accent-10); padding: 8px 0;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    font-family: "Inter", sans-serif;
+  }
+  .logo { padding: 8px 24px; height: 66px; margin-bottom: 12px; }
+  .logo img { margin-top: 4px; }
+  .menu-item {
+    height: 48px; padding: 12px 24px; display: flex; align-items: center; gap: 4px;
+    color: var(--violet-60); font-size: 16px; line-height: 24px; text-decoration: none;
+  }
+  .menu-item .label { flex: 1; }
+  .menu-item.active { background: var(--accent-20); font-weight: 700; }
+  .menu-item.version { margin-top: 12px; }
+  .counter {
+    background: var(--accent-100); color: #fff; font-size: 12px; line-height: 1;
+    min-width: 20px; padding: 4px 6px; border-radius: 100px; text-align: center;
+  }
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding-bottom: 40px; }
+  .sticky-top { position: sticky; top: 0; z-index: 5; background: var(--surface-brand-soft-subtle); display: flex; flex-direction: column; gap: 8px; }
+  .header { padding: 8px 40px; display: flex; justify-content: flex-end; }
+  .user { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; }
+  .user .ava { width: 40px; height: 40px; border: 2px solid #fff; border-radius: 300px; object-fit: cover; }
+  .user b { font-weight: 600; display: block; }
+  .page-title { padding: 0 40px; font-family: "Wix Madefor Display", sans-serif; font-weight: 700; font-size: 22px; line-height: 28px; }
+  .grid { padding: 0 40px; display: grid; column-gap: 16px; }
+  .desk .v1.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .desk .v2.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 16px; }
+
+  /* ---------- Мобилка: каркас ---------- */
+  .topbar { height: 48px; padding: 0 16px; display: flex; align-items: center; position: sticky; top: 0; z-index: 5; background: var(--surface-brand-soft-subtle); }
+  .mob-content { padding: 0 16px 88px; display: flex; flex-direction: column; gap: 16px; }
+  .mob-title { font-weight: 600; font-size: 17px; line-height: 24px; color: var(--text-brand); }
+  .list { display: flex; flex-direction: column; gap: 12px; }
+
+  /* ---------- Карточка: общее ---------- */
+  .card { position: relative; display: flex; flex-direction: column; color: inherit; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .live { --status: var(--limegreen); }
+  .soon { --status: var(--yellow-100); }
+  .done { --status: var(--surface-neutral-soft-strong); }
+  .tags { display: flex; gap: 8px; }
+  .tag {
+    min-width: 48px; padding: 3px 8px 5px; border-radius: 16px; white-space: nowrap; text-align: center;
+    font-size: 12px; line-height: 16px; background: #fff;
+  }
+  .cover { position: absolute; overflow: hidden; }
+  .cover img { position: absolute; max-width: none; }
+  .title { font-weight: 600; font-size: 17px; line-height: 24px; }
+  .desk .title { font-family: "Wix Madefor Display", sans-serif; font-weight: 700; font-size: 22px; line-height: 28px; }
+  .meta { display: flex; align-items: center; font-size: 14px; line-height: 20px; color: var(--text-neutral-secondary); }
+  .text { display: flex; flex-direction: column; }
+  .bottom { display: flex; justify-content: flex-end; }
+  .icon-btn {
+    width: 44px; height: 44px; border: 0; border-radius: 1000px; background: var(--button-secondary-bg);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ---------- Вариант 1: узкая плашка ---------- */
+  .v1 .card { background: #fff; border-radius: 16px; }
+  .v1 .top { position: relative; overflow: hidden; height: 48px; padding: 12px; border-radius: 16px 16px 0 0; background: var(--status); }
+  .v1 .cover { width: 50px; height: 50px; right: 10px; top: -2px; border-radius: 100px; }
+  .desk .v1 .cover { width: 45px; height: 45px; right: 9px; top: 0; }
+  .v1 .body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .desk .v1 .body { padding: 16px 20px 20px; gap: 16px; }
+  .v1 .text { gap: 4px; }
+  .v1 .meta img { display: none; }
+
+  /* ---------- Вариант 2: крупная обложка ---------- */
+  .v2 .card { height: 240px; background: linear-gradient(var(--status) 50%, #fff 50%); border-radius: 24px; overflow: hidden; }
+  .desk .v2 .card { height: 330px; }
+  .v2 .top { position: relative; flex: 0 0 62px; padding: 20px 0 0 20px; }
+  .desk .v2 .top { flex-basis: 88px; }
+  .v2 .cover { width: 70px; height: 70px; right: 14px; top: 4px; }
+  .desk .v2 .cover { width: 118px; height: 118px; right: 20.33px; top: 2px; }
+  .desk .v2 .cover.russian { width: 93px; height: 93px; right: 12.33px; top: 14px; }
+  .v2 .body { position: relative; flex: 1; min-height: 0; padding: 24px; background: #fff; border-radius: 24px 24px 0 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .v2 .text { gap: 8px; }
+  .v2 .meta { gap: 6px; }
+  .desk .v2 .meta { gap: 4px; }
+
+  /* ---------- Ховер (только десктоп): −2px и тень из макета ----------
+     Длительности перехода в макете нет: 200 мс подобраны для прототипа. */
+  .desk .card { transition: transform .2s ease-out, box-shadow .2s ease-out; }
+  /* :hover на неподвижной обёртке, чтобы карточка не дрожала у нижнего края */
+  .desk .slot:hover .card { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+
+  /* ---------- Переключатель вариантов (служебный, не из макета) ---------- */
+  .switcher {
+    position: fixed; z-index: 100; display: flex; gap: 2px; padding: 4px;
+    background: rgba(31, 37, 50, .88); border-radius: 100px; box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    font: 600 14px/20px "Wix Madefor Text", sans-serif;
+  }
+  .switcher.desktop { right: 24px; bottom: 24px; }
+  .switcher.mobile { left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .switcher button { border: 0; background: transparent; color: #fff; padding: 8px 18px; border-radius: 100px; font: inherit; white-space: nowrap; cursor: pointer; }
+  .switcher button[aria-pressed="true"] { background: #fff; color: var(--text-neutral-primary); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+  // ---------- Данные из макетов ----------
+  const COVERS = {
+    russian:   "height:111.22%;width:101.64%;left:0;top:-16.58%",
+    chemistry: "height:129.06%;width:117.95%;left:-9.28%;top:-29.06%",
+    math:      "height:127.76%;width:116.76%;left:-16.61%;top:-27.35%",
+    english:   "height:122.19%;width:111.67%;left:-11.81%;top:-22.57%",
+  };
+  // В варианте 2 у обложки «русский» своё кадрирование
+  const RUSSIAN_V2 = "height:125.55%;width:114.74%;left:-7.93%;top:-32.64%";
+  const LABELS = { live: "Идёт сейчас", soon: "Скоро", done: "Завершено" };
+
+  const CARDS = [
+    ["live", "18–24 декабря", "Олимпиада по русскому языку",    "russian"],
+    ["live", "21–25 декабря", "Олимпиада по химии",             "chemistry"],
+    ["soon", "29–31 декабря", "Олимпиада по математике",        "math"],
+    ["soon", "2–6 января",    "Олимпиада по английскому языку", "english"],
+    ["soon", "5–9 января",    "Олимпиада по математике",        "math"],
+    ["done", "24–28 ноября",  "Олимпиада по английскому языку", "english"],
+    ["done", "17–21 ноября",  "Олимпиада по чтению",            "russian"],
+    ["done", "10–14 ноября",  "Олимпиада «Юный химик»",         "chemistry"],
+    ["done", "3–7 ноября",    "Олимпиада по логике",            "math"],
+  ];
+  // Сколько карточек показано в каждом макете
+  const COUNT = { desktop: { 1: 8, 2: 9 }, mobile: { 1: 6, 2: 6 } };
+
+  // ---------- Устройство и вариант ----------
+  // ?device=mobile|desktop — ручная проверка, ?v=1|2 — открыть нужный вариант
+  const params = new URLSearchParams(location.search);
+
+  function detectDevice() {
+    const p = params.get("device");
+    if (p === "mobile" || p === "desktop") return p;
+    if (navigator.userAgentData && navigator.userAgentData.mobile) return "mobile";
+    return /Android.+Mobile|iPhone|iPod|Windows Phone/i.test(navigator.userAgent) ? "mobile" : "desktop";
+  }
+
+  function getVariant() {
+    const p = params.get("v") || localStorage.getItem("olymp-23-12-variant");
+    return p === "2" ? "2" : "1";
+  }
+
+  // ---------- Рендер ----------
+  function cardHTML([status, dates, title, cover], variant) {
+    const crop = variant === "2" && cover === "russian" ? RUSSIAN_V2 : COVERS[cover];
+    return `
+      <div class="slot">
+        <a class="card ${status}" href="#">
+          <div class="top">
+            <div class="tags"><span class="tag">${LABELS[status]}</span><span class="tag">${dates}</span></div>
+            <div class="cover ${cover}"><img src="assets/cover-${cover}.png" alt="" style="${crop}"></div>
+          </div>
+          <div class="body">
+            <div class="text">
+              <h2 class="title">${title}</h2>
+              <p class="meta"><img src="assets/ic-people.svg" width="16" height="16" alt="">5 класс</p>
+            </div>
+            <div class="bottom">
+              <span class="icon-btn"><img src="assets/ic-chevron.svg" width="20" height="20" alt=""></span>
+            </div>
+          </div>
+        </a>
+      </div>`;
+  }
+
+  const cardsHTML = (device, variant) =>
+    CARDS.slice(0, COUNT[device][variant]).map(c => cardHTML(c, variant)).join("");
+
+  const menuItem = (icon, label, { active, counter } = {}) => `
+    <a class="menu-item${active ? " active" : ""}" href="#">
+      <img src="assets/${icon}.svg" width="24" height="24" alt=""><span class="label">${label}</span>
+      ${counter ? `<span class="counter">${counter}</span>` : ""}
+    </a>`;
+
+  const desktopHTML = variant => `
+    <div class="desk">
+      <aside class="sidebar">
+        <div>
+          <div class="logo"><img src="assets/logo.svg" width="100" height="42.4" alt="Точка знаний"></div>
+          <nav>
+            ${menuItem("ic-book", "Курсы")}
+            ${menuItem("ic-message", "Чаты", { counter: 1 })}
+            ${menuItem("ic-chart", "Успеваемость")}
+            ${menuItem("ic-calendar", "Расписание")}
+            ${menuItem("ic-award", "Олимпиады", { active: true })}
+          </nav>
+        </div>
+        <div>
+          ${menuItem("ic-smartphone", "Приложение")}
+          ${menuItem("ic-person", "Профиль")}
+          ${menuItem("ic-logout", "Выйти")}
+          <div class="menu-item version">Версия: 1.7.0</div>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="sticky-top">
+          <div class="header"><div class="user">
+            <img class="ava" src="assets/ava.jpg" alt=""><div><b>Пётр Иванов</b>petya@mail.ru</div>
+          </div></div>
+          <h1 class="page-title">Олимпиады</h1>
+        </div>
+        <div class="grid v${variant}">${cardsHTML("desktop", variant)}</div>
+      </main>
+    </div>`;
+
+  const mobileHTML = variant => `
+    <div class="mob">
+      <div class="topbar"><img src="assets/ic-menu.svg" width="24" height="24" alt="Меню"></div>
+      <main class="mob-content">
+        <h1 class="mob-title">Олимпиады</h1>
+        <div class="list v${variant}">${cardsHTML("mobile", variant)}</div>
+      </main>
+    </div>`;
+
+  const switcherHTML = (device, variant) => `
+    <div class="switcher ${device}" role="group" aria-label="Вариант карточек">
+      ${["1", "2"].map(v => `<button type="button" data-v="${v}" aria-pressed="${v === variant}">Вариант ${v}</button>`).join("")}
+    </div>`;
+
+  const device = detectDevice();
+
+  function render(variant) {
+    document.getElementById("app").innerHTML =
+      (device === "mobile" ? mobileHTML(variant) : desktopHTML(variant)) + switcherHTML(device, variant);
+  }
+
+  document.addEventListener("click", e => {
+    const btn = e.target.closest(".switcher button");
+    if (btn) {
+      localStorage.setItem("olymp-23-12-variant", btn.dataset.v);
+      // Убираем ?v из адреса, чтобы после обновления остался выбранный вариант
+      params.delete("v");
+      const q = params.toString();
+      history.replaceState(null, "", location.pathname + (q ? "?" + q : ""));
+      render(btn.dataset.v);
+      return;
+    }
+    if (e.target.closest('a[href="#"]')) e.preventDefault();
+  });
+
+  render(getVariant());
+</script>
+</body>
+</html>
